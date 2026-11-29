@@ -38,3 +38,5 @@ out/
 
 ### Env ###
 .env
+
+.DS_Store
