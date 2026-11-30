@@ -1,5 +1,7 @@
 package com.baeae.seulseul.service;
 
+import com.baeae.seulseul.dto.HomeResponse;
+import com.baeae.seulseul.dto.HomeTaskResponse;
 import com.baeae.seulseul.dto.TaskCreateRequest;
 import com.baeae.seulseul.dto.TaskResponse;
 import com.baeae.seulseul.entity.Member;
@@ -12,6 +14,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Clock;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class TaskService {
@@ -20,6 +28,8 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
     private final MemberRepository memberRepository;
+
+    private final Clock clock;
 
     //등록
     @Transactional
@@ -44,6 +54,27 @@ public class TaskService {
         Task task = taskRepository.findById(taskId).orElseThrow(()-> new BasicException(ErrorCode.TASK_NOT_FOUND));
 
         return TaskResponse.from(task);
+    }
+
+    //홈 화면
+    @Transactional(readOnly = true)
+    public HomeResponse home() {
+        LocalDate today = LocalDate.now(clock);
+        List<Task> tasks = taskRepository.findByMemberId(TEST_MEMBER_ID);
+        List<HomeTaskResponse> items = new ArrayList<>();
+
+        //홈에 나올 것만 카드로 바꿔담기
+        for (Task task : tasks) {
+            if (task.isOnHome(today)) items.add(HomeTaskResponse.from(task, today));
+        }
+
+        items.sort(Comparator.comparingLong(HomeTaskResponse::getDaysLeft));
+
+        HomeResponse response = new HomeResponse();
+        for (HomeTaskResponse item : items) response.add(item);
+
+        return response;
+
     }
 
     private void validate(TaskCreateRequest request) {

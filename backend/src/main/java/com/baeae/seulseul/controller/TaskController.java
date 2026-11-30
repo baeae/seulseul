@@ -29,4 +29,11 @@ public class TaskController {
         return new ResponseEntity<>(taskService.get(taskId), HttpStatus.OK);
     }
 
+    //홈화면
+    @GetMapping("/home")
+    public ResponseEntity<?> home() {
+
+        return new ResponseEntity<>(taskService.home(), HttpStatus.OK);
+    }
+
 }

@@ -133,4 +133,12 @@ public class Task extends BaseEntity {
         return lastDoneDate.plusDays(intervalDays);
     }
 
+    public boolean isOnHome(LocalDate today) {
+        return switch (type) {
+            case ONCE -> completedAt == null;
+            case REPEAT -> true;
+            case DAY -> yearly || !eventDate.isBefore(today);
+        };
+    }
+
 }
