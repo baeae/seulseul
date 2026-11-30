@@ -8,6 +8,7 @@ import SignupPage from "./pages/SignupPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import TaskFormPage from "./pages/TaskFormPage.jsx";
 import TaskDetailPage from "./pages/TaskDetailPage.jsx";
+import TaskListPage from "./pages/TaskListPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 const router = createBrowserRouter([
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
     errorElement: <NotFound />,
     children: [
       { index: true, element: <PrivateRoute><HomePage /></PrivateRoute> },
+      { path: "tasks", element: <PrivateRoute><TaskListPage /></PrivateRoute> },
       { path: "tasks/new", element: <PrivateRoute><TaskFormPage /></PrivateRoute> },
       { path: "tasks/:id", element: <PrivateRoute><TaskDetailPage /></PrivateRoute> },
       { path: "login", element: <LoginPage /> },

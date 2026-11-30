@@ -1,0 +1,72 @@
+.TaskListPage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.TaskListPage_tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.TaskListPage_tabs .btn {
+  flex: 1;
+}
+
+.TaskListPage_search {
+  display: flex;
+  gap: 8px;
+}
+
+.TaskListPage_search input,
+.TaskListPage_search select {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.TaskListPage_search input {
+  flex: 1;
+}
+
+.TaskListPage_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.TaskListPage_item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.TaskListPage_type {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.TaskListPage_title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.TaskListPage_sub {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.TaskListPage_empty {
+  padding: 32px 0;
+  text-align: center;
+}

@@ -75,11 +75,3 @@
   border-radius: var(--radius);
   background: var(--surface);
 }
-
-.TaskDetailPage_paging {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 4px;
-}

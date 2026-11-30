@@ -12,6 +12,20 @@ export const getTodayPicks = async () => {
   return res.data;
 };
 
+//전체 목록
+export const searchTasks = async ({ keyword, type, page }) => {
+  const res = await axiosInstance.get("/api/tasks", {
+    params: { keyword: keyword || undefined, type: type || undefined, page },
+  });
+  return res.data;
+};
+
+//완료 목록
+export const getCompletedTasks = async (page) => {
+  const res = await axiosInstance.get("/api/tasks/completed", { params: { page } });
+  return res.data;
+};
+
 //상세
 export const getTask = async (taskId) => {
   const res = await axiosInstance.get(`/api/tasks/${taskId}`);

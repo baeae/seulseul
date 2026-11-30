@@ -6,11 +6,17 @@ import com.baeae.seulseul.dto.TaskCreateRequest;
 import com.baeae.seulseul.dto.TaskResponse;
 import com.baeae.seulseul.entity.Member;
 import com.baeae.seulseul.entity.Task;
+import com.baeae.seulseul.entity.TaskType;
 import com.baeae.seulseul.exception.BasicException;
 import com.baeae.seulseul.exception.ErrorCode;
 import com.baeae.seulseul.repository.MemberRepository;
 import com.baeae.seulseul.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +30,8 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TaskService {
+
+    private static final int PAGE_SIZE = 10;
 
     private final TaskRepository taskRepository;
     private final MemberRepository memberRepository;
@@ -95,6 +103,23 @@ public class TaskService {
         task.cancelComplete();
 
         return TaskResponse.from(task);
+    }
+
+    @Transactional(readOnly = true)
+    public PagedModel<TaskResponse> search(Long memberId, String keyword, TaskType type, Long categoryId, int page) {
+        String searchKeyword = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
+        Pageable pageable = PageRequest.of(page, PAGE_SIZE, Sort.Direction.DESC, "id");
+        Page<Task> tasks = taskRepository.search(memberId, searchKeyword, type, categoryId, pageable);
+
+        return new PagedModel<>(tasks.map(TaskResponse::from));
+    }
+
+    @Transactional(readOnly = true)
+    public PagedModel<TaskResponse> getCompleted(Long memberId, int page) {
+        Pageable pageable = PageRequest.of(page, PAGE_SIZE, Sort.Direction.DESC, "completedAt");
+        Page<Task> tasks = taskRepository.findByMemberIdAndCompletedAtIsNotNull(memberId, pageable);
+
+        return new PagedModel<>(tasks.map(TaskResponse::from));
     }
 
     private void validate(TaskCreateRequest request) {

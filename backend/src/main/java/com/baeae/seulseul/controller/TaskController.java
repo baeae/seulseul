@@ -2,6 +2,7 @@ package com.baeae.seulseul.controller;
 
 import com.baeae.seulseul.dto.IntervalChangeRequest;
 import com.baeae.seulseul.dto.TaskCreateRequest;
+import com.baeae.seulseul.entity.TaskType;
 import com.baeae.seulseul.service.IntervalSuggestService;
 import com.baeae.seulseul.service.TaskService;
 import com.baeae.seulseul.service.TodayPickService;
@@ -16,7 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-@Tag(name = "할 일", description = "등록, 조회, 홈, 오늘의 몫, 완료, 주기 제안")
+@Tag(name = "할 일", description = "등록, 조회, 목록, 홈, 오늘의 몫, 완료, 주기 제안")
 @RestController
 @RequestMapping("/api/tasks")
 @RequiredArgsConstructor
@@ -42,6 +43,23 @@ public class TaskController {
     public ResponseEntity<?> create(@AuthenticationPrincipal Long memberId, @Valid @RequestBody TaskCreateRequest request) {
 
         return new ResponseEntity<>(taskService.create(memberId, request), HttpStatus.CREATED);
+    }
+
+    @Operation(summary = "전체 목록", description = "제목 키워드, 종류, 카테고리로 검색 (모두 선택). 최근 등록순, 10개씩 페이징 (page는 0부터)")
+    @GetMapping
+    public ResponseEntity<?> search(@AuthenticationPrincipal Long memberId,
+                                    @RequestParam(required = false) String keyword,
+                                    @RequestParam(required = false) TaskType type,
+                                    @RequestParam(required = false) Long categoryId,
+                                    @RequestParam(defaultValue = "0") int page) {
+        return new ResponseEntity<>(taskService.search(memberId, keyword, type, categoryId, page), HttpStatus.OK);
+    }
+
+    @Operation(summary = "완료한 할 일 목록", description = "최근 완료순, 10개씩 페이징 (page는 0부터)")
+    @GetMapping("/completed")
+    public ResponseEntity<?> completed(@AuthenticationPrincipal Long memberId,
+                                       @RequestParam(defaultValue = "0") int page) {
+        return new ResponseEntity<>(taskService.getCompleted(memberId, page), HttpStatus.OK);
     }
 
     //조회

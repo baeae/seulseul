@@ -20,6 +20,9 @@ function Header() {
       </Link>
       {isLoggedIn && (
         <div className="Header_menu">
+          <Link to="/tasks" className="btn btn_small">
+            목록
+          </Link>
           <Link to="/tasks/new" className="btn btn_primary btn_small">
             + 추가
           </Link>

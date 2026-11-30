@@ -12,6 +12,7 @@ import {
 } from "../api/taskApi";
 import { TYPE_LABEL, getErrorMessage } from "../utils/task";
 import DoneModal from "../components/DoneModal";
+import Pagination from "../components/Pagination";
 import "./TaskDetailPage.css";
 
 function TaskDetailPage() {
@@ -215,29 +216,7 @@ function TaskDetailPage() {
               ))}
 
             {/* 페이지 버튼 */}
-            {logs && logs.page.totalPages > 1 && (
-              <div className="TaskDetailPage_paging">
-                <button
-                  type="button"
-                  className="btn btn_small"
-                  disabled={page === 0}
-                  onClick={() => setPage(page - 1)}
-                >
-                  이전
-                </button>
-                <span className="muted">
-                  {page + 1} / {logs.page.totalPages}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn_small"
-                  disabled={page + 1 >= logs.page.totalPages}
-                  onClick={() => setPage(page + 1)}
-                >
-                  다음
-                </button>
-              </div>
-            )}
+            {logs && <Pagination page={page} totalPages={logs.page.totalPages} onChange={setPage} />}
           </section>
         </>
       )}
