@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.MonthDay;
+import java.time.temporal.ChronoUnit;
 
 @Entity
 @Getter
@@ -17,6 +18,7 @@ public class Task extends BaseEntity {
     private static final int TITLE_MAX_LENGTH = 100;
     private static final int TYPE_MAX_LENGTH = 10;
     private static final int DEFAULT_REMIND_BEFORE_DAYS = 7;
+    private static final int SOON_DAYS = 3;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -92,6 +94,25 @@ public class Task extends BaseEntity {
             case REPEAT -> nextRepeatDate(today);
             case DAY -> nextEventDate(today);
         };
+    }
+
+    //남은일수
+    public long daysLeft(LocalDate today) {
+        return ChronoUnit.DAYS.between(today, nextDate(today));
+    }
+
+    public TaskStatus status(LocalDate today) {
+        long daysLeft = daysLeft(today);
+
+        if (daysLeft < 0) return TaskStatus.LATE;
+        else if (daysLeft == 0) return TaskStatus.TODAY;
+        else if (daysLeft <= soonDays()) return TaskStatus.SOON;
+        else return TaskStatus.RELAXED;
+    }
+
+    private int soonDays() {
+        if (type == TaskType.DAY) return remindBeforeDays;
+        else return SOON_DAYS;
     }
 
     private LocalDate nextEventDate(LocalDate today) {
