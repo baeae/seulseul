@@ -176,4 +176,8 @@ public class Task extends BaseEntity {
         if (!member.getId().equals(memberId)) throw new BasicException(ErrorCode.NOT_TASK_OWNER);
     }
 
+    public double lateRatio(LocalDate today) {
+        checkRepeat();
+        return (double)-daysLeft(today) / intervalDays;
+    }
 }

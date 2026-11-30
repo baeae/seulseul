@@ -2,6 +2,7 @@ package com.baeae.seulseul.controller;
 
 import com.baeae.seulseul.dto.TaskCreateRequest;
 import com.baeae.seulseul.service.TaskService;
+import com.baeae.seulseul.service.TodayPickService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 public class TaskController {
 
     private final TaskService taskService;
+    private final TodayPickService todayPickService;
 
     //등록
     @PostMapping
@@ -35,6 +37,11 @@ public class TaskController {
     public ResponseEntity<?> home(@AuthenticationPrincipal Long memberId) {
 
         return new ResponseEntity<>(taskService.home(memberId), HttpStatus.OK);
+    }
+
+    @GetMapping("/today-picks")
+    public ResponseEntity<?> todayPicks(@AuthenticationPrincipal Long memberId) {
+        return new ResponseEntity<>(todayPickService.getTodayPicks(memberId), HttpStatus.OK);
     }
 
     //완료
