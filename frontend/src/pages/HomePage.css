@@ -4,6 +4,26 @@
   gap: 24px;
 }
 
+/* 오늘의 몫: 다른 묶음과 구분되게 배경을 깔아줌 */
+.HomePage_picks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #eef4ef;
+}
+
+.HomePage_picks h2 {
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.HomePage_picks .muted {
+  margin-top: -8px;
+  font-size: 14px;
+}
+
 .HomePage_section h2 {
   margin-bottom: 10px;
   font-size: 18px;

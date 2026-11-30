@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { addLog, completeTask, getHome } from "../api/taskApi";
+import { addLog, completeTask, getHome, getTodayPicks } from "../api/taskApi";
 import { getErrorMessage } from "../utils/task";
 import TaskCard from "../components/TaskCard";
 import DoneModal from "../components/DoneModal";
@@ -16,11 +16,14 @@ const SECTIONS = [
 
 function HomePage() {
   const [home, setHome] = useState(null);
+  const [picks, setPicks] = useState([]); // 오늘의 몫
   const [doneTarget, setDoneTarget] = useState(null); // "방금 했어" 창을 연 할 일
 
+  // 홈 4묶음과 오늘의 몫을 동시에 불러오기
   const loadHome = async () => {
-    const data = await getHome();
-    setHome(data);
+    const [homeData, picksData] = await Promise.all([getHome(), getTodayPicks()]);
+    setHome(homeData);
+    setPicks(picksData);
   };
 
   // 화면이 처음 뜰 때 한 번 불러오기
@@ -58,7 +61,23 @@ function HomePage() {
 
   return (
     <div className="HomePage">
-      {/* 오늘의 몫 자리 (3일차 5번에서 채울 예정) */}
+      {/* 오늘의 몫: 밀린 일이 많아도 오늘은 최대 3개만 */}
+      {picks.length > 0 && (
+        <section className="HomePage_picks">
+          <h2>오늘의 몫</h2>
+          <p className="muted">오늘은 이것만 해도 충분해요.</p>
+          <div className="HomePage_list">
+            {picks.map((task) => (
+              <TaskCard
+                key={task.id}
+                task={task}
+                onComplete={handleComplete}
+                onDone={setDoneTarget}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {isEmpty && (
         <div className="HomePage_empty">

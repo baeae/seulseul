@@ -6,6 +6,12 @@ export const getHome = async () => {
   return res.data;
 };
 
+// 오늘의 몫 (최대 3개)
+export const getTodayPicks = async () => {
+  const res = await axiosInstance.get("/api/tasks/today-picks");
+  return res.data;
+};
+
 // 상세
 export const getTask = async (taskId) => {
   const res = await axiosInstance.get(`/api/tasks/${taskId}`);
