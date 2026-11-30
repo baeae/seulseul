@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.MonthDay;
 
 @Entity
 @Getter
@@ -89,14 +90,25 @@ public class Task extends BaseEntity {
         return switch (type) {
             case ONCE -> dueDate;
             case REPEAT -> nextRepeatDate(today);
-            case DAY -> eventDate;
+            case DAY -> nextEventDate(today);
         };
     }
 
+    private LocalDate nextEventDate(LocalDate today) {
+        if (!yearly) return eventDate;
+
+        MonthDay monthDay = MonthDay.from(eventDate);
+
+        LocalDate localDate = monthDay.atYear(today.getYear());
+
+        if(localDate.isBefore(today)) return monthDay.atYear(today.getYear()+1);
+
+        return localDate;
+    }
+
     private LocalDate nextRepeatDate(LocalDate today) {
-        if (lastDoneDate == null) {
-            return today;
-        }
+        if (lastDoneDate == null) return today;
+
         return lastDoneDate.plusDays(intervalDays);
     }
 
