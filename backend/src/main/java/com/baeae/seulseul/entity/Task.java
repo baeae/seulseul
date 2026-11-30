@@ -13,7 +13,6 @@ import java.time.MonthDay;
 import java.time.temporal.ChronoUnit;
 
 
-
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -126,7 +125,7 @@ public class Task extends BaseEntity {
 
         LocalDate localDate = monthDay.atYear(today.getYear());
 
-        if(localDate.isBefore(today)) return monthDay.atYear(today.getYear()+1);
+        if (localDate.isBefore(today)) return monthDay.atYear(today.getYear() + 1);
 
         return localDate;
     }
@@ -171,7 +170,10 @@ public class Task extends BaseEntity {
     public void resetLastDoneDate(LocalDate latestDoneDate) {
         checkRepeat();
         this.lastDoneDate = latestDoneDate;
+    }
 
+    public void checkOwner(Long memberId) {
+        if (!member.getId().equals(memberId)) throw new BasicException(ErrorCode.NOT_TASK_OWNER);
     }
 
 }

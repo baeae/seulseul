@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,20 +17,20 @@ public class TaskLogController {
     private final TaskLogService taskLogService;
 
     @PostMapping
-    public ResponseEntity<?> create(@PathVariable Long taskId,
+    public ResponseEntity<?> create(@AuthenticationPrincipal Long memberId, @PathVariable Long taskId,
                                     @Valid @RequestBody TaskLogCreateRequest request) {
 
-        return new ResponseEntity<>(taskLogService.create(taskId, request), HttpStatus.CREATED);
+        return new ResponseEntity<>(taskLogService.create(memberId, taskId, request), HttpStatus.CREATED);
     }
 
     @DeleteMapping("/{logId}")
-    public ResponseEntity<?> delete(@PathVariable Long taskId, @PathVariable Long logId) {
-        return  new ResponseEntity<>(taskLogService.delete(taskId, logId), HttpStatus.OK);
+    public ResponseEntity<?> delete(@AuthenticationPrincipal Long memberId, @PathVariable Long taskId, @PathVariable Long logId) {
+        return  new ResponseEntity<>(taskLogService.delete(memberId, taskId, logId), HttpStatus.OK);
     }
 
     @GetMapping
-    public ResponseEntity<?> getLogs(@PathVariable Long taskId, @RequestParam(defaultValue = "0") int page) {
-        return new ResponseEntity<>(taskLogService.getLogs(taskId, page), HttpStatus.OK);
+    public ResponseEntity<?> getLogs(@AuthenticationPrincipal Long memberId, @PathVariable Long taskId, @RequestParam(defaultValue = "0") int page) {
+        return new ResponseEntity<>(taskLogService.getLogs(memberId, taskId, page), HttpStatus.OK);
     }
 
 }

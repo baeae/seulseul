@@ -21,6 +21,9 @@ public enum ErrorCode {
     // 401 인증 실패
     LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "Login Failed", "이메일 또는 비밀번호가 맞지 않아요."),
 
+    // 403 권한 없음
+    NOT_TASK_OWNER(HttpStatus.FORBIDDEN, "Not Task Owner", "내 할 일만 볼 수 있어요."),
+
     // 404 없는 데이터
     MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "Member Not Found", "회원을 찾을 수 없어요."),
     TASK_NOT_FOUND(HttpStatus.NOT_FOUND, "Task Not Found", "할 일을 찾을 수 없어요."),

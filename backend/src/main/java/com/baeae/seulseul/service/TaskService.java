@@ -25,8 +25,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TaskService {
 
-    private static final Long TEST_MEMBER_ID = 1L;
-
     private final TaskRepository taskRepository;
     private final MemberRepository memberRepository;
 
@@ -34,11 +32,11 @@ public class TaskService {
 
     //등록
     @Transactional
-    public TaskResponse create(TaskCreateRequest request) {
+    public TaskResponse create(Long memberId, TaskCreateRequest request) {
 
         validate(request);// 검사
 
-        Member member = memberRepository.findById(TEST_MEMBER_ID)
+        Member member = memberRepository.findById(memberId)
                 .orElseThrow(() -> new BasicException(ErrorCode.MEMBER_NOT_FOUND)); //회원꺼내기
 
         Task task = toEntity(request, member);
@@ -50,18 +48,19 @@ public class TaskService {
 
     //조회
     @Transactional(readOnly = true)
-    public TaskResponse get(Long taskId) {
+    public TaskResponse get(Long memberId, Long taskId) {
 
         Task task = taskRepository.findById(taskId).orElseThrow(() -> new BasicException(ErrorCode.TASK_NOT_FOUND));
+        task.checkOwner(memberId);
 
         return TaskResponse.from(task);
     }
 
     //홈 화면
     @Transactional(readOnly = true)
-    public HomeResponse home() {
+    public HomeResponse home(Long memberId) {
         LocalDate today = LocalDate.now(clock);
-        List<Task> tasks = taskRepository.findByMemberId(TEST_MEMBER_ID);
+        List<Task> tasks = taskRepository.findByMemberId(memberId);
         List<HomeTaskResponse> items = new ArrayList<>();
 
         //홈에 나올 것만 카드로 바꿔담기
@@ -80,8 +79,9 @@ public class TaskService {
 
     //완료
     @Transactional
-    public TaskResponse complete(Long taskId) {
+    public TaskResponse complete(Long memberId, Long taskId) {
         Task task = taskRepository.findById(taskId).orElseThrow(() -> new BasicException(ErrorCode.TASK_NOT_FOUND));
+        task.checkOwner(memberId);
         task.complete(LocalDateTime.now(clock));
 
         return TaskResponse.from(task);
@@ -89,8 +89,9 @@ public class TaskService {
 
     //완료 취소
     @Transactional
-    public TaskResponse cancelComplete(Long taskId) {
+    public TaskResponse cancelComplete(Long memberId, Long taskId) {
         Task task = taskRepository.findById(taskId).orElseThrow(() -> new BasicException(ErrorCode.TASK_NOT_FOUND));
+        task.checkOwner(memberId);
         task.cancelComplete();
 
         return TaskResponse.from(task);

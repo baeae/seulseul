@@ -31,8 +31,9 @@ public class TaskLogService {
     private static final int PAGE_SIZE = 10;
 
     @Transactional
-    public TaskLogResponse create(Long taskId, TaskLogCreateRequest request){
+    public TaskLogResponse create(Long memberId, Long taskId, TaskLogCreateRequest request){
         Task task = taskRepository.findById(taskId).orElseThrow(()->new BasicException(ErrorCode.TASK_NOT_FOUND));
+        task.checkOwner(memberId);
         LocalDate today = LocalDate.now(clock);
         LocalDate doneDate = request.getDoneDate();
         if (doneDate.isAfter(today)) throw new BasicException(ErrorCode.FUTURE_DATE_NOT_ALLOWED);
@@ -46,9 +47,10 @@ public class TaskLogService {
 
     //기록삭제
     @Transactional
-    public TaskResponse delete(Long taskId, Long logId) {
+    public TaskResponse delete(Long memberId, Long taskId, Long logId) {
         TaskLog taskLog = taskLogRepository.findByIdAndTaskId(logId, taskId)
                 .orElseThrow(()->new BasicException(ErrorCode.LOG_NOT_FOUND));
+        taskLog.getTask().checkOwner(memberId);
 
         Task task = taskLog.getTask();
         taskLogRepository.delete(taskLog);
@@ -63,8 +65,10 @@ public class TaskLogService {
 
     //기록이력
     @Transactional(readOnly = true)
-    public PagedModel<TaskLogResponse> getLogs(Long taskId, int page) {
-        if(!taskRepository.existsById(taskId)) throw new BasicException(ErrorCode.TASK_NOT_FOUND);
+    public PagedModel<TaskLogResponse> getLogs(Long memberId, Long taskId, int page) {
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new BasicException(ErrorCode.TASK_NOT_FOUND));
+        task.checkOwner(memberId);
 
         Pageable pageable = PageRequest.of(page, PAGE_SIZE, Sort.Direction.DESC, "doneDate");
 
