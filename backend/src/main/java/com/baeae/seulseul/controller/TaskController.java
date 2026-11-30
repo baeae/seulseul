@@ -36,4 +36,16 @@ public class TaskController {
         return new ResponseEntity<>(taskService.home(), HttpStatus.OK);
     }
 
+    //완료
+    @PostMapping("/{taskId}/completion")
+    public ResponseEntity<?> complete(@PathVariable Long taskId) {
+        return new ResponseEntity<>(taskService.complete(taskId), HttpStatus.OK);
+    }
+
+    //완료취소
+    @DeleteMapping("/{taskId}/completion")
+    public ResponseEntity<?> cancelComplete(@PathVariable Long taskId) {
+        return new ResponseEntity<>(taskService.cancelComplete(taskId), HttpStatus.OK);
+    }
+
 }

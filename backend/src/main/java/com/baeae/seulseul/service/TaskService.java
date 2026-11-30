@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -51,7 +52,7 @@ public class TaskService {
     @Transactional(readOnly = true)
     public TaskResponse get(Long taskId) {
 
-        Task task = taskRepository.findById(taskId).orElseThrow(()-> new BasicException(ErrorCode.TASK_NOT_FOUND));
+        Task task = taskRepository.findById(taskId).orElseThrow(() -> new BasicException(ErrorCode.TASK_NOT_FOUND));
 
         return TaskResponse.from(task);
     }
@@ -75,6 +76,24 @@ public class TaskService {
 
         return response;
 
+    }
+
+    //완료
+    @Transactional
+    public TaskResponse complete(Long taskId) {
+        Task task = taskRepository.findById(taskId).orElseThrow(() -> new BasicException(ErrorCode.TASK_NOT_FOUND));
+        task.complete(LocalDateTime.now(clock));
+
+        return TaskResponse.from(task);
+    }
+
+    //완료 취소
+    @Transactional
+    public TaskResponse cancelComplete(Long taskId) {
+        Task task = taskRepository.findById(taskId).orElseThrow(() -> new BasicException(ErrorCode.TASK_NOT_FOUND));
+        task.cancelComplete();
+
+        return TaskResponse.from(task);
     }
 
     private void validate(TaskCreateRequest request) {
@@ -105,8 +124,10 @@ public class TaskService {
 
         return switch (request.getType()) {
             case ONCE -> Task.createOnce(member, null, request.getTitle(), request.getMemo(), request.getDueDate());
-            case REPEAT -> Task.createRepeat(member, null, request.getTitle(), request.getMemo(), request.getIntervalDays(), request.getLastDoneDate());
-            case DAY -> Task.createDay(member, null, request.getTitle(), request.getMemo(), request.getEventDate(), request.getYearly(), request.getRemindBeforeDays());
+            case REPEAT ->
+                    Task.createRepeat(member, null, request.getTitle(), request.getMemo(), request.getIntervalDays(), request.getLastDoneDate());
+            case DAY ->
+                    Task.createDay(member, null, request.getTitle(), request.getMemo(), request.getEventDate(), request.getYearly(), request.getRemindBeforeDays());
         };
 
     }

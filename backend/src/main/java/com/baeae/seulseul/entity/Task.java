@@ -1,5 +1,7 @@
 package com.baeae.seulseul.entity;
 
+import com.baeae.seulseul.exception.BasicException;
+import com.baeae.seulseul.exception.ErrorCode;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -9,6 +11,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.MonthDay;
 import java.time.temporal.ChronoUnit;
+
+
 
 @Entity
 @Getter
@@ -139,6 +143,20 @@ public class Task extends BaseEntity {
             case REPEAT -> true;
             case DAY -> yearly || !eventDate.isBefore(today);
         };
+    }
+
+    public void complete(LocalDateTime now) {
+        checkOnce();
+        this.completedAt = now;
+    }
+
+    public void cancelComplete() {
+        checkOnce();
+        this.completedAt = null;
+    }
+
+    private void checkOnce() {
+        if (type != TaskType.ONCE) throw new BasicException(ErrorCode.ONLY_ONCE_CAN_COMPLETE);
     }
 
 }
