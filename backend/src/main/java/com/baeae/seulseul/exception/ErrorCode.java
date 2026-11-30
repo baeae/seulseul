@@ -24,7 +24,8 @@ public enum ErrorCode {
     LOG_NOT_FOUND(HttpStatus.NOT_FOUND, "Log Not Found", "기록을 찾을 수 없어요."),
 
     //409 중복
-    DUPLICATE_LOG(HttpStatus.CONFLICT, "Duplicate Log", "그 날은 이미 기록했어요.");
+    DUPLICATE_LOG(HttpStatus.CONFLICT, "Duplicate Log", "그 날은 이미 기록했어요."),
+    DUPLICATE_EMAIL(HttpStatus.CONFLICT, "Duplicate Email", "이미 가입된 이메일이에요.");
 
     private final HttpStatus httpStatus;
     private final String title;
