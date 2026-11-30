@@ -10,6 +10,11 @@ import com.baeae.seulseul.exception.ErrorCode;
 import com.baeae.seulseul.repository.TaskLogRepository;
 import com.baeae.seulseul.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +27,8 @@ public class TaskLogService {
     private final TaskRepository taskRepository;
     private final TaskLogRepository taskLogRepository;
     private final Clock clock;
+
+    private static final int PAGE_SIZE = 10;
 
     @Transactional
     public TaskLogResponse create(Long taskId, TaskLogCreateRequest request){
@@ -52,6 +59,18 @@ public class TaskLogService {
         task.resetLastDoneDate(latest);
 
         return TaskResponse.from(task);
+    }
+
+    //기록이력
+    @Transactional(readOnly = true)
+    public PagedModel<TaskLogResponse> getLogs(Long taskId, int page) {
+        if(!taskRepository.existsById(taskId)) throw new BasicException(ErrorCode.TASK_NOT_FOUND);
+
+        Pageable pageable = PageRequest.of(page, PAGE_SIZE, Sort.Direction.DESC, "doneDate");
+
+        Page<TaskLog> logs = taskLogRepository.findByTaskId(taskId, pageable);
+
+        return new PagedModel<>(logs.map(TaskLogResponse::from));
     }
 
 }

@@ -27,6 +27,11 @@ public class TaskLogController {
         return  new ResponseEntity<>(taskLogService.delete(taskId, logId), HttpStatus.OK);
     }
 
+    @GetMapping
+    public ResponseEntity<?> getLogs(@PathVariable Long taskId, @RequestParam(defaultValue = "0") int page) {
+        return new ResponseEntity<>(taskLogService.getLogs(taskId, page), HttpStatus.OK);
+    }
+
 }
 
 

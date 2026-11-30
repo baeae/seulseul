@@ -1,6 +1,8 @@
 package com.baeae.seulseul.repository;
 
 import com.baeae.seulseul.entity.TaskLog;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
@@ -13,5 +15,7 @@ public interface TaskLogRepository extends JpaRepository<TaskLog, Long> {
     Optional<TaskLog> findByIdAndTaskId(Long id, Long taskId);
 
     Optional<TaskLog> findTopByTaskIdOrderByDoneDateDesc(Long taskId);
+
+    Page<TaskLog> findByTaskId(Long taskId, Pageable pageable);
 
 }
