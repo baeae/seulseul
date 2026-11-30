@@ -10,12 +10,10 @@ import TaskFormPage from "./pages/TaskFormPage.jsx";
 import TaskDetailPage from "./pages/TaskDetailPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
-// 주소 → 화면 연결 (수업 step19와 같은 방식)
-// PrivateRoute로 감싼 화면은 로그인(토큰)이 있어야 볼 수 있음
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />, // 레이아웃 (Header + Outlet)
+    element: <App />, //레이아웃
     errorElement: <NotFound />,
     children: [
       { index: true, element: <PrivateRoute><HomePage /></PrivateRoute> },

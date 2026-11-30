@@ -31,7 +31,6 @@ public class Task extends BaseEntity {
     @JoinColumn(name = "member_id", nullable = false)
     private Member member;
 
-    // 카테고리가 지워지면 NULL
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private Category category;
@@ -181,7 +180,7 @@ public class Task extends BaseEntity {
         return (double)-daysLeft(today) / intervalDays;
     }
 
-    // 주기 바꾸기 (기록은 그대로)
+    //주기 바꾸기
     public void changeInterval(int intervalDays) {
         checkRepeat();
         this.intervalDays = intervalDays;

@@ -1,4 +1,4 @@
-// 백엔드 에러 응답(ProblemDetail)의 detail 꺼내기
+//에러 메시지
 export const getErrorMessage = (err, fallback) => {
   return err.response?.data?.detail || fallback;
 };
@@ -9,7 +9,7 @@ export const TYPE_LABEL = {
   DAY: "챙길 날",
 };
 
-// 남은 일수 → 화면 문구 (기획서 9번 상태 판정 표)
+//남은 일수 문구
 export const getDaysText = (type, daysLeft) => {
   if (daysLeft < 0) {
     return type === "ONCE" ? `${-daysLeft}일 지남` : `${-daysLeft}일 늦음`;

@@ -14,18 +14,17 @@ import { TYPE_LABEL, getErrorMessage } from "../utils/task";
 import DoneModal from "../components/DoneModal";
 import "./TaskDetailPage.css";
 
-// 상세 화면: 종류별 정보 + (할 일) 완료/취소, (반복하는 일) 방금 했어 + 기록 이력
 function TaskDetailPage() {
-  const { id } = useParams(); // 주소 /tasks/:id 의 id
+  const { id } = useParams();
   const [task, setTask] = useState(null);
-  const [logs, setLogs] = useState(null); // {content: [...], page: {number, totalPages, ...}}
+  const [logs, setLogs] = useState(null);
   const [page, setPage] = useState(0);
   const [showDone, setShowDone] = useState(false);
-  const [suggestion, setSuggestion] = useState(null); // 주기 제안
-  const [keepInterval, setKeepInterval] = useState(false); // "그대로"를 눌렀는지
+  const [suggestion, setSuggestion] = useState(null);
+  const [keepInterval, setKeepInterval] = useState(false);
   const [error, setError] = useState("");
 
-  // 할 일 + (반복하는 일이면) 기록 이력, 주기 제안 불러오기
+  //불러오기
   const loadTask = async (pageNumber) => {
     try {
       const data = await getTask(id);
@@ -39,11 +38,10 @@ function TaskDetailPage() {
         setSuggestion(suggestionData);
       }
     } catch (err) {
-      setError(getErrorMessage(err, "할 일을 불러오지 못했어요.")); // 남의 할 일(403), 없음(404)
+      setError(getErrorMessage(err, "할 일을 불러오지 못했어요."));
     }
   };
 
-  // 주소의 id나 페이지가 바뀔 때마다 다시 불러오기
   useEffect(() => {
     loadTask(page);
   }, [id, page]);
@@ -66,7 +64,7 @@ function TaskDetailPage() {
     }
   };
 
-  // 방금 했어 → 첫 페이지로 (새 기록이 맨 위에 보이게)
+  //방금 했어
   const handleDone = async (doneDate, memo) => {
     try {
       await addLog(id, { doneDate, memo });
@@ -81,7 +79,7 @@ function TaskDetailPage() {
     }
   };
 
-  // 주기 제안 받아들이기 → 주기만 바뀌고 기록은 그대로
+  //주기 바꾸기
   const handleChangeInterval = async () => {
     try {
       await changeInterval(id, suggestion.suggestedInterval);
@@ -91,7 +89,7 @@ function TaskDetailPage() {
     }
   };
 
-  // 기록 삭제 → 마지막으로 한 날이 다시 계산됨 (백엔드)
+  //기록 삭제
   const handleDeleteLog = async (log) => {
     if (!confirm(`${log.doneDate} 기록을 지울까요?`)) return;
     try {
@@ -177,7 +175,7 @@ function TaskDetailPage() {
             방금 했어
           </button>
 
-          {/* 주기 제안 카드: 실제 평균이 설정과 20% 이상 다를 때만 */}
+          {/* 주기 제안 */}
           {suggestion?.suggestedInterval && !keepInterval && (
             <div className="TaskDetailPage_suggest">
               <p>
@@ -216,7 +214,7 @@ function TaskDetailPage() {
                 </div>
               ))}
 
-            {/* 페이지 버튼 (10개씩) */}
+            {/* 페이지 버튼 */}
             {logs && logs.page.totalPages > 1 && (
               <div className="TaskDetailPage_paging">
                 <button

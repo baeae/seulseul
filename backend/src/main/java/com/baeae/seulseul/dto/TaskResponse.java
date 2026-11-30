@@ -46,7 +46,6 @@ public class TaskResponse {
         this.createdAt = task.getCreatedAt();
     }
 
-    // Task 엔티티 → 응답 DTO 변환
     public static TaskResponse from(Task task) {
         return new TaskResponse(task);
     }

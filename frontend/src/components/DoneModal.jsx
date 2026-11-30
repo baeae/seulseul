@@ -2,8 +2,7 @@ import { useState } from "react";
 import { today, yesterday } from "../utils/date";
 import "./DoneModal.css";
 
-// "방금 했어" 창: 오늘 / 어제 / 날짜 선택 + 메모
-// 날짜를 골라서 onSubmit(doneDate, memo)로 넘겨주기만 하고, API 호출은 부른 화면이 함
+//방금 했어 창
 function DoneModal({ task, onClose, onSubmit }) {
   const [dateOption, setDateOption] = useState("today");
   const [pickedDate, setPickedDate] = useState(today());
@@ -25,7 +24,6 @@ function DoneModal({ task, onClose, onSubmit }) {
 
   return (
     <div className="DoneModal_overlay" onClick={onClose}>
-      {/* 창 안쪽을 눌렀을 때는 닫히지 않게 */}
       <form className="DoneModal form" onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
         <h2>{task.title}</h2>
         <p className="muted">언제 했나요?</p>

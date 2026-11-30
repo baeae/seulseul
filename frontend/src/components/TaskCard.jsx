@@ -2,10 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { TYPE_LABEL, getDaysText } from "../utils/task";
 import "./TaskCard.css";
 
-// 홈의 할 일 카드 하나. 종류에 따라 버튼만 바뀜
-// - 할 일(ONCE): 완료
-// - 반복하는 일(REPEAT): 방금 했어
-// - 챙길 날(DAY): 버튼 없음
+//홈 카드
 function TaskCard({ task, onComplete, onDone }) {
   const navigate = useNavigate();
 

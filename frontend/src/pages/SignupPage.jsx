@@ -12,7 +12,7 @@ function SignupPage() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // 회원가입: 성공하면 로그인 화면으로 (이메일 중복이면 409 메시지가 그대로 보임)
+  //회원가입
   const submitSignup = async (e) => {
     e.preventDefault();
     try {

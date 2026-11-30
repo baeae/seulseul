@@ -9,7 +9,7 @@
   background: var(--surface);
 }
 
-/* 왼쪽 띠 색으로 상태 구분 */
+/* 상태 색 */
 .TaskCard_LATE {
   border-left-color: var(--late);
 }

@@ -8,14 +8,14 @@ function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
 
-  // 입력할 때마다 상태 수정 (input의 name이 상태의 키와 같아야 함)
+  //입력할 때마다 상태 수정
   const changeValue = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // 로그인: 성공하면 토큰이 저장되고(authApi) 홈으로
+  //로그인
   const submitLogin = async (e) => {
-    e.preventDefault(); // form 기본 동작(새로고침) 막기
+    e.preventDefault();
     try {
       await login(form);
       navigate("/");

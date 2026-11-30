@@ -19,7 +19,6 @@
   white-space: pre-wrap;
 }
 
-/* 정보 표: 왼쪽 이름, 오른쪽 값 */
 .TaskDetailPage_info {
   display: grid;
   grid-template-columns: auto 1fr;

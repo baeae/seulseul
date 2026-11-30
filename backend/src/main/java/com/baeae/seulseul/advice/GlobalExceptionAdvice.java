@@ -13,13 +13,13 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class GlobalExceptionAdvice {
 
-    // Service에서 던진 BasicException (400, 404 ...)
+    //BasicException
     @ExceptionHandler(BasicException.class)
     public ProblemDetail handleBasicException(BasicException e) {
         return toProblemDetail(e.getErrorCode(), e.getErrorCode().getMessage());
     }
 
-    // DTO의 @NotNull, @NotBlank, @Size 등 검사 실패 (@Valid)
+    //@Valid 검사 실패
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidException(MethodArgumentNotValidException e) {
         FieldError fieldError = e.getBindingResult().getFieldError();

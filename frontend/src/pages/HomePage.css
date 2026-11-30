@@ -4,7 +4,7 @@
   gap: 24px;
 }
 
-/* 오늘의 몫: 다른 묶음과 구분되게 배경을 깔아줌 */
+/* 오늘의 몫 */
 .HomePage_picks {
   display: flex;
   flex-direction: column;

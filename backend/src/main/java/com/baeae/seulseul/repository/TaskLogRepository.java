@@ -19,7 +19,6 @@ public interface TaskLogRepository extends JpaRepository<TaskLog, Long> {
 
     Page<TaskLog> findByTaskId(Long taskId, Pageable pageable);
 
-    // 주기 제안용: 최근 기록 6개 (간격 5개)
     List<TaskLog> findTop6ByTaskIdOrderByDoneDateDesc(Long taskId);
 
 }

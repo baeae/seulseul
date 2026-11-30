@@ -50,14 +50,13 @@ class TaskTest {
 
         assertEquals(TaskStatus.TODAY, dueToday.status(TODAY));
         assertEquals(TaskStatus.LATE, dueYesterday.status(TODAY));
-        assertEquals(TaskStatus.SOON, dueIn3Days.status(TODAY));    // 3일 = 슬슬 기준 안
-        assertEquals(TaskStatus.RELAXED, dueIn4Days.status(TODAY)); // 4일 = 슬슬 기준 밖
+        assertEquals(TaskStatus.SOON, dueIn3Days.status(TODAY));
+        assertEquals(TaskStatus.RELAXED, dueIn4Days.status(TODAY));
     }
 
     @Test
     @DisplayName("챙길 날: 매년, 올해 지났으면 내년")
     void dayYearlyPassedNextYear() {
-        // 생일 3/5, 오늘 11/28 → 올해 3/5는 이미 지남
         Task task = Task.createDay(null, null, "생일", null, LocalDate.of(2026, 3, 5), true, null);
         printTask(task);
 
@@ -67,7 +66,6 @@ class TaskTest {
     @Test
     @DisplayName("챙길 날: 미리 챙길 일수 안이면 슬슬")
     void dayRemindBeforeIsSoon() {
-        // 생일 12/5, 7일 전부터 → 11/28은 딱 7일 전
         Task task = Task.createDay(null, null, "엄마 생일", null, LocalDate.of(2026, 12, 5), true, 7);
         printTask(task);
 
@@ -78,7 +76,6 @@ class TaskTest {
     @Test
     @DisplayName("챙길 날: 2월 29일은 평년에 2월 28일")
     void dayLeapDayOnCommonYear() {
-        // 2027년은 평년(2월 29일 없음)
         Task task = Task.createDay(null, null, "윤년 생일", null, LocalDate.of(2000, 2, 29), true, null);
         printTask(task);
 
@@ -94,7 +91,7 @@ class TaskTest {
         assertEquals(LocalDate.of(2026, 12, 5), task.nextDate(TODAY));
     }
 
-    // 계산 결과를 로그로 출력 (오늘 기준 다음 날짜, 남은 일수, 상태)
+    //로그
     private void printTask(Task task) {
         log.info("[{}] {} → 다음 날짜 = {}, 남은 일수 = {}, 상태 = {}",
                 task.getType(), task.getTitle(),

@@ -5,7 +5,6 @@ import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;
 
-// 홈 화면 전체: 상태별 4묶음
 @Getter
 public class HomeResponse {
 
@@ -14,7 +13,6 @@ public class HomeResponse {
     private final List<HomeTaskResponse> soon = new ArrayList<>();    // 슬슬
     private final List<HomeTaskResponse> relaxed = new ArrayList<>(); // 여유
 
-    // 카드의 상태를 보고 맞는 묶음에 넣기
     public void add(HomeTaskResponse item) {
         switch (item.getStatus()) {
             case LATE -> late.add(item);

@@ -7,7 +7,6 @@ import "./TaskFormPage.css";
 
 const TYPES = ["ONCE", "REPEAT", "DAY"];
 
-// 추가 화면: 종류(할 일 / 반복하는 일 / 챙길 날)를 고르면 입력칸이 바뀜
 function TaskFormPage() {
   const navigate = useNavigate();
   const [type, setType] = useState("ONCE");
@@ -16,20 +15,19 @@ function TaskFormPage() {
     memo: "",
     dueDate: "", // ONCE
     intervalDays: "", // REPEAT
-    lastDoneDate: "", // REPEAT (선택)
+    lastDoneDate: "", // REPEAT
     eventDate: "", // DAY
     yearly: true, // DAY
     remindBeforeDays: "7", // DAY
   });
   const [error, setError] = useState("");
 
-  // 체크박스는 value가 아니라 checked로 읽음
   const changeValue = (e) => {
     const { name, type: inputType, value, checked } = e.target;
     setForm({ ...form, [name]: inputType === "checkbox" ? checked : value });
   };
 
-  // 화면 입력값 → 백엔드 TaskCreateRequest 모양 (고른 종류의 항목만 보냄)
+  //요청 데이터 만들기
   const toRequest = () => {
     const request = { type, title: form.title, memo: form.memo || null };
     if (type === "ONCE") {

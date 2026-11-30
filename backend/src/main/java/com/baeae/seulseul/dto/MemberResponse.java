@@ -5,7 +5,6 @@ import lombok.Getter;
 
 import java.time.LocalDateTime;
 
-// 회원 응답 (비밀번호는 절대 넣지 않음)
 @Getter
 public class MemberResponse {
 
@@ -21,7 +20,6 @@ public class MemberResponse {
         this.createdAt = member.getCreatedAt();
     }
 
-    // Member 엔티티 → 응답 DTO 변환
     public static MemberResponse from(Member member) {
         return new MemberResponse(member);
     }

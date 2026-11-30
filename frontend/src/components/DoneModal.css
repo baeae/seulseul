@@ -8,7 +8,6 @@
   z-index: 10;
 }
 
-/* 휴대폰처럼 아래에서 올라오는 창 */
 .DoneModal {
   width: 100%;
   max-width: 480px;

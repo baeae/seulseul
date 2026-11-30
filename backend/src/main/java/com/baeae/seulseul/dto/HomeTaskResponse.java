@@ -7,7 +7,6 @@ import lombok.Getter;
 
 import java.time.LocalDate;
 
-// 홈 화면 카드 하나
 @Getter
 public class HomeTaskResponse {
 
@@ -15,7 +14,6 @@ public class HomeTaskResponse {
     private final TaskType type;
     private final String title;
 
-    // 오늘 기준으로 계산한 값 (DB에 없음)
     private final LocalDate nextDate;
     private final long daysLeft;
     private final TaskStatus status;
@@ -29,7 +27,6 @@ public class HomeTaskResponse {
         this.status = task.status(today);
     }
 
-    // Task 엔티티 + 오늘 → 홈 카드 DTO 변환
     public static HomeTaskResponse from(Task task, LocalDate today) {
         return new HomeTaskResponse(task, today);
     }

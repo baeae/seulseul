@@ -4,10 +4,10 @@ import "./Header.css";
 
 function Header() {
   const navigate = useNavigate();
-  useLocation(); // 주소가 바뀔 때마다 다시 그려서 로그인 상태를 새로 읽음
+  useLocation();
   const isLoggedIn = localStorage.getItem("token") !== null;
 
-  // 로그아웃
+  //로그아웃
   const handleLogout = () => {
     logout();
     navigate("/login");

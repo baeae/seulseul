@@ -8,7 +8,7 @@ public class BasicException extends RuntimeException implements ErrorCodeProvide
     private final ErrorCode errorCode;
 
     public BasicException(ErrorCode errorCode) {
-        super(errorCode.getMessage()); // 로그에 메시지가 보이도록 부모에도 전달
+        super(errorCode.getMessage());
         this.errorCode = errorCode;
     }
 }
