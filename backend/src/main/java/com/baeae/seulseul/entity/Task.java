@@ -180,4 +180,11 @@ public class Task extends BaseEntity {
         checkRepeat();
         return (double)-daysLeft(today) / intervalDays;
     }
+
+    // 주기 바꾸기 (기록은 그대로)
+    public void changeInterval(int intervalDays) {
+        checkRepeat();
+        this.intervalDays = intervalDays;
+    }
+
 }

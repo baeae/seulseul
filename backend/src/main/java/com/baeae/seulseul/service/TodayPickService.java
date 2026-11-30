@@ -55,9 +55,9 @@ public class TodayPickService {
                 .filter(t -> t.getType() == TaskType.DAY && t.daysLeft(today) == 0)
                 .toList());
 
-        //늦은 반복하는 일
+        //늦었거나 오늘 차례인 반복하는 일 (기획서는 늦은 것만이지만, 오늘 차례도 포함하도록 보완)
         addUntilFull(picks, tasks.stream()
-                .filter(t -> t.getType() == TaskType.REPEAT && t.daysLeft(today) < 0)
+                .filter(t -> t.getType() == TaskType.REPEAT && t.daysLeft(today) <= 0)
                 .sorted(Comparator.comparingDouble((Task t) -> t.lateRatio(today)).reversed())
                 .toList());
 

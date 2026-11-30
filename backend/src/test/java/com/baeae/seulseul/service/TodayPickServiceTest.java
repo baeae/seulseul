@@ -50,6 +50,20 @@ class TodayPickServiceTest {
         assertEquals("할 일3", picks.get(0).getTitle()); // 가장 많이 지난 것이 먼저
     }
 
+    @Test
+    @DisplayName("오늘의 몫: 오늘 차례인 반복하는 일도 포함, 늦은 것보다 뒤")
+    void repeatDueTodayIncluded() {
+        Task dueToday = Task.createRepeat(null, null, "분리수거", null, 3, null); // 기록 없음 → 오늘 차례
+        Task late = Task.createRepeat(null, null, "화장실 청소", null, 7, TODAY.minusDays(10)); // 3일 늦음
+
+        List<Task> picks = service.pick(List.of(dueToday, late), TODAY);
+        printPicks(picks);
+
+        assertEquals(2, picks.size());
+        assertEquals("화장실 청소", picks.get(0).getTitle()); // 늦은 비율 0.43
+        assertEquals("분리수거", picks.get(1).getTitle()); // 늦은 비율 0
+    }
+
     // 고른 순서대로 로그 출력
     private void printPicks(List<Task> picks) {
         for (int i = 0; i < picks.size(); i++) {

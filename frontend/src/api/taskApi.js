@@ -50,6 +50,18 @@ export const getLogs = async (taskId, page) => {
   return res.data;
 };
 
+// 주기 제안 조회
+export const getIntervalSuggestion = async (taskId) => {
+  const res = await axiosInstance.get(`/api/tasks/${taskId}/interval-suggestion`);
+  return res.data;
+};
+
+// 주기 바꾸기
+export const changeInterval = async (taskId, intervalDays) => {
+  const res = await axiosInstance.patch(`/api/tasks/${taskId}/interval`, { intervalDays });
+  return res.data;
+};
+
 // 기록 삭제
 export const deleteLog = async (taskId, logId) => {
   const res = await axiosInstance.delete(`/api/tasks/${taskId}/logs/${logId}`);

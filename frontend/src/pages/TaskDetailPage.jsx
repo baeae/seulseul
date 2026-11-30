@@ -3,8 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import {
   addLog,
   cancelCompleteTask,
+  changeInterval,
   completeTask,
   deleteLog,
+  getIntervalSuggestion,
   getLogs,
   getTask,
 } from "../api/taskApi";
@@ -19,15 +21,22 @@ function TaskDetailPage() {
   const [logs, setLogs] = useState(null); // {content: [...], page: {number, totalPages, ...}}
   const [page, setPage] = useState(0);
   const [showDone, setShowDone] = useState(false);
+  const [suggestion, setSuggestion] = useState(null); // 주기 제안
+  const [keepInterval, setKeepInterval] = useState(false); // "그대로"를 눌렀는지
   const [error, setError] = useState("");
 
-  // 할 일 + (반복하는 일이면) 기록 이력 불러오기
+  // 할 일 + (반복하는 일이면) 기록 이력, 주기 제안 불러오기
   const loadTask = async (pageNumber) => {
     try {
       const data = await getTask(id);
       setTask(data);
       if (data.type === "REPEAT") {
-        setLogs(await getLogs(id, pageNumber));
+        const [logsData, suggestionData] = await Promise.all([
+          getLogs(id, pageNumber),
+          getIntervalSuggestion(id),
+        ]);
+        setLogs(logsData);
+        setSuggestion(suggestionData);
       }
     } catch (err) {
       setError(getErrorMessage(err, "할 일을 불러오지 못했어요.")); // 남의 할 일(403), 없음(404)
@@ -69,6 +78,16 @@ function TaskDetailPage() {
       }
     } catch (err) {
       alert(getErrorMessage(err, "기록하지 못했어요."));
+    }
+  };
+
+  // 주기 제안 받아들이기 → 주기만 바뀌고 기록은 그대로
+  const handleChangeInterval = async () => {
+    try {
+      await changeInterval(id, suggestion.suggestedInterval);
+      loadTask(page);
+    } catch (err) {
+      alert(getErrorMessage(err, "주기를 바꾸지 못했어요."));
     }
   };
 
@@ -157,6 +176,25 @@ function TaskDetailPage() {
           <button type="button" className="btn btn_primary" onClick={() => setShowDone(true)}>
             방금 했어
           </button>
+
+          {/* 주기 제안 카드: 실제 평균이 설정과 20% 이상 다를 때만 */}
+          {suggestion?.suggestedInterval && !keepInterval && (
+            <div className="TaskDetailPage_suggest">
+              <p>
+                실제로는 평균 <strong>{suggestion.averageInterval.toFixed(1)}일</strong>마다 해요.
+                <br />
+                {suggestion.suggestedInterval}일로 바꿀까요?
+              </p>
+              <div className="TaskDetailPage_suggestActions">
+                <button type="button" className="btn btn_small" onClick={() => setKeepInterval(true)}>
+                  그대로
+                </button>
+                <button type="button" className="btn btn_primary btn_small" onClick={handleChangeInterval}>
+                  {suggestion.suggestedInterval}일로 바꾸기
+                </button>
+              </div>
+            </div>
+          )}
 
           <section className="TaskDetailPage_logs">
             <h2>기록</h2>

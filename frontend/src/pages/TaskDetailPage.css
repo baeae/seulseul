@@ -39,6 +39,23 @@
   margin: 0;
 }
 
+/* 주기 제안 카드 */
+.TaskDetailPage_suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #f0dca0;
+  border-radius: var(--radius);
+  background: #fdf7e6;
+}
+
+.TaskDetailPage_suggestActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .TaskDetailPage_logs {
   display: flex;
   flex-direction: column;
