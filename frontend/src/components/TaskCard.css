@@ -1,0 +1,56 @@
+.TaskCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left-width: 5px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* 왼쪽 띠 색으로 상태 구분 */
+.TaskCard_LATE {
+  border-left-color: var(--late);
+}
+.TaskCard_TODAY {
+  border-left-color: var(--today);
+}
+.TaskCard_SOON {
+  border-left-color: var(--soon);
+}
+.TaskCard_RELAXED {
+  border-left-color: var(--relaxed);
+}
+
+.TaskCard_info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--text);
+}
+
+.TaskCard_type {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.TaskCard_title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.TaskCard_days {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.TaskCard_LATE .TaskCard_days {
+  color: var(--late);
+}

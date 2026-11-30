@@ -1,0 +1,37 @@
+.DoneModal_overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+/* 휴대폰처럼 아래에서 올라오는 창 */
+.DoneModal {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px 16px 24px;
+  border-radius: 16px 16px 0 0;
+  background: var(--surface);
+}
+
+.DoneModal h2 {
+  font-size: 20px;
+}
+
+.DoneModal_options {
+  display: flex;
+  gap: 8px;
+}
+
+.DoneModal_options .btn {
+  flex: 1;
+}
+
+.DoneModal_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

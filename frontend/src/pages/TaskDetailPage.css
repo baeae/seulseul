@@ -1,0 +1,69 @@
+.TaskDetailPage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.TaskDetailPage_back {
+  text-align: left;
+  text-decoration: none;
+}
+
+.TaskDetailPage_head h1 {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.TaskDetailPage_memo {
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+/* 정보 표: 왼쪽 이름, 오른쪽 값 */
+.TaskDetailPage_info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.TaskDetailPage_info dt {
+  color: var(--muted);
+}
+
+.TaskDetailPage_info dd {
+  margin: 0;
+}
+
+.TaskDetailPage_logs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.TaskDetailPage_logs h2 {
+  font-size: 18px;
+}
+
+.TaskDetailPage_log {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.TaskDetailPage_paging {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}

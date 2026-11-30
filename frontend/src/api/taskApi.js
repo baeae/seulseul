@@ -1,0 +1,51 @@
+import axiosInstance from "./axiosInstance";
+
+// 홈 (늦음 / 오늘 / 슬슬 / 여유)
+export const getHome = async () => {
+  const res = await axiosInstance.get("/api/tasks/home");
+  return res.data;
+};
+
+// 상세
+export const getTask = async (taskId) => {
+  const res = await axiosInstance.get(`/api/tasks/${taskId}`);
+  return res.data;
+};
+
+// 등록
+export const createTask = async (task) => {
+  // task : {type, title, memo, ...종류별 항목}
+  const res = await axiosInstance.post("/api/tasks", task);
+  return res.data;
+};
+
+// 할 일 완료
+export const completeTask = async (taskId) => {
+  const res = await axiosInstance.post(`/api/tasks/${taskId}/completion`);
+  return res.data;
+};
+
+// 할 일 완료 취소
+export const cancelCompleteTask = async (taskId) => {
+  const res = await axiosInstance.delete(`/api/tasks/${taskId}/completion`);
+  return res.data;
+};
+
+// 방금 했어 (기록 추가)
+export const addLog = async (taskId, log) => {
+  // log : {doneDate: "yyyy-MM-dd", memo}
+  const res = await axiosInstance.post(`/api/tasks/${taskId}/logs`, log);
+  return res.data;
+};
+
+// 기록 이력 (페이징)
+export const getLogs = async (taskId, page) => {
+  const res = await axiosInstance.get(`/api/tasks/${taskId}/logs`, { params: { page } });
+  return res.data;
+};
+
+// 기록 삭제
+export const deleteLog = async (taskId, logId) => {
+  const res = await axiosInstance.delete(`/api/tasks/${taskId}/logs/${logId}`);
+  return res.data;
+};

@@ -1,0 +1,14 @@
+.TaskFormPage_types {
+  display: flex;
+  gap: 8px;
+}
+
+.TaskFormPage_types .btn {
+  flex: 1;
+}
+
+.TaskFormPage_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
