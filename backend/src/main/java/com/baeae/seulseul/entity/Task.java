@@ -159,4 +159,13 @@ public class Task extends BaseEntity {
         if (type != TaskType.ONCE) throw new BasicException(ErrorCode.ONLY_ONCE_CAN_COMPLETE);
     }
 
+    public void recordDone(LocalDate doneDate) {
+        checkRepeat();
+        if (lastDoneDate == null || doneDate.isAfter(lastDoneDate)) this.lastDoneDate = doneDate;
+    }
+
+    private void checkRepeat() {
+        if (type != TaskType.REPEAT) throw new BasicException(ErrorCode.ONLY_REPEAT_CAN_LOG);
+    }
+
 }
