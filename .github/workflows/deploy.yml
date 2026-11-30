@@ -1,0 +1,69 @@
+name: 슬슬 EC2 배포
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: JDK 21 설치
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: 백엔드 테스트
+        working-directory: backend
+        run: |
+          chmod +x ./gradlew
+          ./gradlew test
+
+      - name: Docker Hub 로그인
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
+
+      - name: 백엔드 이미지 빌드, 푸시
+        run: |
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/seulseul-backend:latest ./backend
+          docker push ${{ secrets.DOCKER_USERNAME }}/seulseul-backend:latest
+
+      - name: 프론트엔드 이미지 빌드, 푸시
+        run: |
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/seulseul-frontend:latest ./frontend
+          docker push ${{ secrets.DOCKER_USERNAME }}/seulseul-frontend:latest
+
+      - name: .env 파일 생성
+        run: |
+          echo "DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }}" >> .env
+          echo "DB_PASSWORD=${{ secrets.DB_PASSWORD }}" >> .env
+          echo "JWT_SECRET=${{ secrets.JWT_SECRET }}" >> .env
+
+      - name: EC2에 docker-compose.prod.yml + .env 전송
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_PRIVATE_KEY }}
+          source: "docker-compose.prod.yml,.env"
+          target: "~/seulseul"
+
+      - name: EC2에서 컨테이너 실행
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_PRIVATE_KEY }}
+          script_stop: true
+          script: |
+            cd ~/seulseul
+            docker compose -f docker-compose.prod.yml pull
+            docker compose -f docker-compose.prod.yml up -d
+            docker image prune -f
