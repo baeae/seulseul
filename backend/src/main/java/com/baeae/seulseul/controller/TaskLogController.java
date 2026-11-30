@@ -22,7 +22,12 @@ public class TaskLogController {
         return new ResponseEntity<>(taskLogService.create(taskId, request), HttpStatus.CREATED);
     }
 
+    @DeleteMapping("/{logId}")
+    public ResponseEntity<?> delete(@PathVariable Long taskId, @PathVariable Long logId) {
+        return  new ResponseEntity<>(taskLogService.delete(taskId, logId), HttpStatus.OK);
+    }
+
 }
 
 
-}
+

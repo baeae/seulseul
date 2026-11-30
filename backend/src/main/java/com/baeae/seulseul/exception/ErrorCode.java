@@ -21,6 +21,7 @@ public enum ErrorCode {
     // 404 없는 데이터
     MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "Member Not Found", "회원을 찾을 수 없어요."),
     TASK_NOT_FOUND(HttpStatus.NOT_FOUND, "Task Not Found", "할 일을 찾을 수 없어요."),
+    LOG_NOT_FOUND(HttpStatus.NOT_FOUND, "Log Not Found", "기록을 찾을 수 없어요."),
 
     //409 중복
     DUPLICATE_LOG(HttpStatus.CONFLICT, "Duplicate Log", "그 날은 이미 기록했어요.");

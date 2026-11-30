@@ -4,9 +4,14 @@ import com.baeae.seulseul.entity.TaskLog;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 public interface TaskLogRepository extends JpaRepository<TaskLog, Long> {
 
     boolean existsByTaskIdAndDoneDate(Long taskId, LocalDate doneDate);
+
+    Optional<TaskLog> findByIdAndTaskId(Long id, Long taskId);
+
+    Optional<TaskLog> findTopByTaskIdOrderByDoneDateDesc(Long taskId);
 
 }

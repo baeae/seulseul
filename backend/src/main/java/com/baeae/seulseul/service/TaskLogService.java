@@ -37,4 +37,21 @@ public class TaskLogService {
         return TaskLogResponse.from(saved);
     }
 
+    //기록삭제
+    @Transactional
+    public TaskResponse delete(Long taskId, Long logId) {
+        TaskLog taskLog = taskLogRepository.findByIdAndTaskId(logId, taskId)
+                .orElseThrow(()->new BasicException(ErrorCode.LOG_NOT_FOUND));
+
+        Task task = taskLog.getTask();
+        taskLogRepository.delete(taskLog);
+
+        LocalDate latest = taskLogRepository.findTopByTaskIdOrderByDoneDateDesc(taskId)
+                .map(TaskLog::getDoneDate)
+                .orElse(null);
+        task.resetLastDoneDate(latest);
+
+        return TaskResponse.from(task);
+    }
+
 }

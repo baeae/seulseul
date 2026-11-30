@@ -168,4 +168,10 @@ public class Task extends BaseEntity {
         if (type != TaskType.REPEAT) throw new BasicException(ErrorCode.ONLY_REPEAT_CAN_LOG);
     }
 
+    public void resetLastDoneDate(LocalDate latestDoneDate) {
+        checkRepeat();
+        this.lastDoneDate = latestDoneDate;
+
+    }
+
 }
