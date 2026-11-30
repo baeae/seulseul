@@ -18,6 +18,9 @@ public enum ErrorCode {
     ONLY_REPEAT_CAN_LOG(HttpStatus.BAD_REQUEST, "Only Repeat Can Log", "반복하는 일만 기록할 수 있어요."),
     FUTURE_DATE_NOT_ALLOWED(HttpStatus.BAD_REQUEST, "Future Date Not Allowed", "미래 날짜는 기록할 수 없어요."),
 
+    // 401 인증 실패
+    LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "Login Failed", "이메일 또는 비밀번호가 맞지 않아요."),
+
     // 404 없는 데이터
     MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "Member Not Found", "회원을 찾을 수 없어요."),
     TASK_NOT_FOUND(HttpStatus.NOT_FOUND, "Task Not Found", "할 일을 찾을 수 없어요."),

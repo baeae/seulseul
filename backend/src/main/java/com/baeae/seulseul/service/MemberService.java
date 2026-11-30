@@ -1,11 +1,14 @@
 package com.baeae.seulseul.service;
 
+import com.baeae.seulseul.dto.LoginRequest;
+import com.baeae.seulseul.dto.LoginResponse;
 import com.baeae.seulseul.dto.MemberResponse;
 import com.baeae.seulseul.dto.SignupRequest;
 import com.baeae.seulseul.entity.Category;
 import com.baeae.seulseul.entity.Member;
 import com.baeae.seulseul.exception.BasicException;
 import com.baeae.seulseul.exception.ErrorCode;
+import com.baeae.seulseul.jwt.JWTUtil;
 import com.baeae.seulseul.repository.CategoryRepository;
 import com.baeae.seulseul.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +27,7 @@ public class MemberService {
     private final MemberRepository memberRepository;
     private final CategoryRepository categoryRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JWTUtil jWTUtil;
 
     //회원가입
     @Transactional
@@ -42,4 +46,18 @@ public class MemberService {
 
         return MemberResponse.from(saved);
     }
+
+    //로그인
+    @Transactional(readOnly = true)
+    public LoginResponse login(LoginRequest request) {
+        Member member =memberRepository.findByEmail(request.getEmail())
+                .orElseThrow(()-> new BasicException(ErrorCode.LOGIN_FAILED));
+
+        if(!passwordEncoder.matches(request.getPassword(), member.getPassword())) throw new BasicException(ErrorCode.LOGIN_FAILED);
+
+        String token = jWTUtil.createJwt(member.getId());
+
+        return new LoginResponse(token);
+    }
+
 }

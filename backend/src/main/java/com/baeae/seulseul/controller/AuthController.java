@@ -1,5 +1,6 @@
 package com.baeae.seulseul.controller;
 
+import com.baeae.seulseul.dto.LoginRequest;
 import com.baeae.seulseul.dto.SignupRequest;
 import com.baeae.seulseul.service.MemberService;
 import jakarta.validation.Valid;
@@ -21,5 +22,11 @@ public class AuthController {
     @PostMapping("/signup")
     public ResponseEntity<?> signup(@Valid @RequestBody SignupRequest request) {
         return new ResponseEntity<>(memberService.signup(request), HttpStatus.CREATED);
+    }
+
+    //로그인
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
+        return new ResponseEntity<>(memberService.login(request), HttpStatus.OK);
     }
 }

@@ -31,4 +31,13 @@ public class JWTUtil {
                 .compact();
     }
 
+    public Long getMemberId(String token) {
+        return Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)// 서명,만료 검사(통과하면 꺼낸다.)
+                .getPayload()
+                .get("memberId", Long.class);
+    }
+
 }
